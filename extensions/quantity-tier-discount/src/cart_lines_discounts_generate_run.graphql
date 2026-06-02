@@ -1,0 +1,33 @@
+query CartInput {
+  cart {
+    cost {
+      subtotalAmount {
+        currencyCode
+      }
+    }
+    lines {
+      id
+      quantity
+      merchandise {
+        __typename
+        ... on ProductVariant {
+          product {
+            id
+            dynamicTiers: metafield(
+              namespace: "$app"
+              key: "dynamic_quantity_off_prices"
+            ) {
+              jsonValue
+            }
+            legacyTiers: metafield(namespace: "quantity_discount", key: "tiers") {
+              jsonValue
+            }
+          }
+        }
+      }
+    }
+  }
+  discount {
+    discountClasses
+  }
+}

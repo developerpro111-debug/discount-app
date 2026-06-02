@@ -1,0 +1,4 @@
+{
+  "name": "Quantity tier discount",
+  "description": "Applies per-unit discounts based on quantity tiers configured per product."
+}

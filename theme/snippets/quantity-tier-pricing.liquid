@@ -1,0 +1,32 @@
+{% comment %}
+  Dynamic quantity off price — render on product pages.
+  Usage: {% render 'quantity-tier-pricing', product: product %}
+{% endcomment %}
+{% assign tier_config = product.metafields["$app:dynamic_quantity_off_prices"].value
+  | default: product.metafields.quantity_discount.tiers.value %}
+{% if tier_config != blank %}
+  {% assign currency = cart.currency.iso_code | default: shop.currency %}
+  {% assign tiers = tier_config.tiers_by_currency[currency] %}
+  {% if tiers != blank %}
+    <div class="quantity-tier-pricing" data-quantity-tier-pricing>
+      <h3 class="quantity-tier-pricing__heading">Dynamic quantity off price ({{ currency }})</h3>
+      <table class="quantity-tier-pricing__table">
+        <thead>
+          <tr>
+            <th scope="col">Minimum quantity</th>
+            <th scope="col">Off per unit</th>
+          </tr>
+        </thead>
+        <tbody>
+          {% for tier in tiers %}
+            <tr data-tier-min="{{ tier.min_quantity }}" data-tier-discount="{{ tier.discount_per_unit }}">
+              <td>{{ tier.min_quantity }}+</td>
+              <td>{{ tier.discount_per_unit | money }} off each</td>
+            </tr>
+          {% endfor %}
+        </tbody>
+      </table>
+      <p data-tier-savings-output class="quantity-tier-pricing__savings"></p>
+    </div>
+  {% endif %}
+{% endif %}

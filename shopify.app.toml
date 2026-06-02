@@ -1,0 +1,55 @@
+# Learn more about configuring your app at https://shopify.dev/docs/apps/tools/cli/configuration
+
+client_id = "d3c8ea2ed95f2105513dfddb27ae0c7d"
+web_directories = [ "." ]
+name = "Tier Discount"
+application_url = "https://shopify.dev/apps/default-app-home"
+embedded = true
+handle = "tier-discount-d3c8ea2e"
+
+[build]
+automatically_update_urls_on_dev = true
+
+[webhooks]
+api_version = "2026-07"
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/scopes_update"
+  topics = [ "app/scopes_update" ]
+
+  [[webhooks.subscriptions]]
+  uri = "/webhooks/app/uninstalled"
+  topics = [ "app/uninstalled" ]
+
+[access_scopes]
+# Learn more at https://shopify.dev/docs/apps/tools/cli/configuration#access_scopes
+scopes = "read_products,write_discounts,write_products"
+
+[auth]
+redirect_urls = [ "https://shopify.dev/apps/default-app-home/api/auth" ]
+
+[product.metafields.app.dynamic_quantity_off_prices]
+type = "json"
+name = "Dynamic quantity off price"
+description = "Per-currency quantity-off tiers. Edit in the Tier Discount app (not raw JSON here)."
+
+  [product.metafields.app.dynamic_quantity_off_prices.access]
+  admin = "private"
+  storefront = "public_read"
+
+[collection.metafields.app.dynamic_quantity_off_prices]
+type = "json"
+name = "Tier discount"
+description = "Quantity tiers for all products in this collection. Managed in the Tier Discount app."
+
+  [collection.metafields.app.dynamic_quantity_off_prices.access]
+  admin = "private"
+  storefront = "public_read"
+
+[shop.metafields.app.tier_discount_rules]
+type = "json"
+name = "Tier discount rules"
+description = "Registry of tier discount rules for the Tier Discount app admin."
+
+  [shop.metafields.app.tier_discount_rules.access]
+  admin = "merchant_read_write"
